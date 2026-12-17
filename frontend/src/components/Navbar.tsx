@@ -36,7 +36,7 @@ const Navbar = ()=>{
                     <Search className="absolute top-2 right-4 w-5 h-5" />
                 </div>
                 <button className="bg-[#e50914] px-5 py-2 text-white cursor-pointer">Get Ai Recomendation</button>
-                <button className="border border-[#333333] py-2 px-5 cursor-pointer">Sign in</button>
+                <Link to="/signin"><button className="border border-[#333333] py-2 px-5 cursor-pointer">Sign in</button></Link>
             </div>
         </nav>
     );

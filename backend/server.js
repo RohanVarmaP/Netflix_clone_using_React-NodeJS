@@ -6,6 +6,7 @@ import User from "./models/user.model.js";
 import bcryptjs from "bcryptjs";
 import jwt from "jsonwebtoken";
 import cookieParser from "cookie-parser";
+import cors from "cors";
 
 dotenv.config();
 
@@ -15,6 +16,7 @@ const PORT=process.env.PORT || 5000;
 //MiddleWare
 app.use(express.json());
 app.use(cookieParser());
+app.use(cors({origin:process.env.CLINT_URL,credentials:true}));
 
 
 app.get("/",(req,res)=>{
@@ -57,7 +59,7 @@ app.post("/api/signup",async (req,res)=>{
         return res.status(200).send({message:"successfully sent.", user:userDoc})
     }catch(err){
         console.log("Ran into a error while signing up: ",err);
-        return res.status(400).json({message:"Ran into a error while signing up",Error:err.message});
+        return res.status(400).json({message:err.message,Error:err.message});
     }
 })
 

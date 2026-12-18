@@ -2,11 +2,14 @@ import { create } from "zustand";
 import axios from "axios";
 
 axios.defaults.withCredentials = true;
+const API_URL = import.meta.env.VITE_API_URL;
 //this is for local
 // const api_url="http://localhost:5000";
 
 //api for deployed in Render
-const api_url = "https://netflix-clone-using-react-nodejs.onrender.com";
+// const api_url = "https://netflix-clone-using-react-nodejs.onrender.com";
+const api_url = API_URL;
+
 interface User {
   _id: string;
   username: string;
@@ -75,10 +78,10 @@ export const useAuthStore = create<AuthState>((set) => ({
   login: async (username: string, password: string) => {
     set({ isLoading: true, message: null, error: null });
     try {
-      console.log({
-        username,
-        password,
-      });
+      //   console.log({
+      //     username,
+      //     password,
+      //   });
       const response = await axios.post(`${api_url}/api/login`, {
         username,
         password,

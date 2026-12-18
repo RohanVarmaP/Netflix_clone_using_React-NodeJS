@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import background_banner from "../assets/background_banner.jpg";
 import { toast } from "react-hot-toast";
 import { getAIRecommendation } from "../lib/AIModel";
